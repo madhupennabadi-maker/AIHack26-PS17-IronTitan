@@ -1,0 +1,72 @@
+{
+  "dataset_total": 3000,
+  "train_size": 2400,
+  "test_size": 600,
+  "baseline": {
+    "dept_macro_f1": 1.0,
+    "dept_accuracy": 1.0,
+    "sub_macro_f1": 1.0,
+    "sub_accuracy": 1.0,
+    "dup_precision": 0.2857,
+    "dup_recall": 0.0235,
+    "dup_f1": 0.0435,
+    "avg_resolution_hours": 33.79
+  },
+  "our_model": {
+    "dept_macro_f1": 0.9967,
+    "dept_accuracy": 0.9967,
+    "sub_macro_f1": 0.9933,
+    "sub_accuracy": 0.9933,
+    "dup_threshold": 0.76,
+    "dup_precision": 0.4818,
+    "dup_recall": 0.8154,
+    "dup_f1": 0.6057,
+    "avg_resolution_hours": 33.95
+  },
+  "random_manual_avg_resolution_hours": 75.55,
+  "per_language": {
+    "en": {
+      "count": 246,
+      "baseline_dept_f1": 1.0,
+      "our_dept_f1": 1.0,
+      "baseline_sub_f1": 1.0,
+      "our_sub_f1": 1.0
+    },
+    "te-en": {
+      "count": 241,
+      "baseline_dept_f1": 1.0,
+      "our_dept_f1": 1.0,
+      "baseline_sub_f1": 1.0,
+      "our_sub_f1": 1.0
+    },
+    "te": {
+      "count": 113,
+      "baseline_dept_f1": 1.0,
+      "our_dept_f1": 0.9776,
+      "baseline_sub_f1": 1.0,
+      "our_sub_f1": 0.9423
+    }
+  },
+  "misclassified_count": 2,
+  "sample_errors": [
+    {
+      "complaint_id": "KNL-3699",
+      "language": "te",
+      "department": "Roads & Transport",
+      "predicted_dept": "Sanitation & Waste",
+      "masked_text": "Ward 4 లో రోడ్డుపై నీరు నిలవకుండా కాలువ పూడిక తీయండి."
+    },
+    {
+      "complaint_id": "KNL-1972",
+      "language": "te",
+      "department": "Electricity",
+      "predicted_dept": "Roads & Transport",
+      "masked_text": "I am [NAME_MASKED] (ID [ID_MASKED]). విద్యుత్ తీగలు తెగి రోడ్డుపై పడ్డాయి (Atmakur RTC Colony), కరెంట్ షాక్ ప్రమాదం ఉంది."
+    }
+  ],
+  "model_sizes_mb": {
+    "dept_classifier.joblib": 5.161,
+    "subcat_classifier.joblib": 0.124,
+    "baseline_tfidf.joblib": 0.987
+  }
+}
