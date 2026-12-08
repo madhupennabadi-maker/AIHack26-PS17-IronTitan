@@ -53,7 +53,7 @@ SLA_HOURS_MATRIX: Dict[str, Dict[str, int]] = {
     "Revenue": {"critical": 24, "high": 48, "medium": 72, "low": 120},
 }
 
-DEFAULT_DUPLICATE_THRESHOLD: float = 0.78
+DEFAULT_DUPLICATE_THRESHOLD: float = 0.76
 DEFAULT_DUPLICATE_WINDOW_HOURS: int = 24
 REROUTE_DELAY_HOURS: float = 48.0
 
