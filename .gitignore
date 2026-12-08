@@ -1,0 +1,27 @@
+# Environment & secrets
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Large data & temporary files
+data/*.parquet
+data/complaints_full.csv
+data/cfpb_complaints.csv
+*.tmp
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
