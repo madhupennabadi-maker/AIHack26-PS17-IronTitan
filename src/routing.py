@@ -51,7 +51,8 @@ class GrievanceRouter:
         masked_text = mask_pii_text(text)
 
         emb = encode_texts([masked_text])
-        dept_preds, sub_preds, confs = self.classifier.predict_from_embeddings(emb)
+        hybrid_emb = self.classifier.combine_features(emb, [masked_text], fit_char=False)
+        dept_preds, sub_preds, confs = self.classifier.predict_from_embeddings(hybrid_emb)
         department = str(dept_preds[0])
         sub_category = str(sub_preds[0])
         confidence = float(confs[0])
@@ -72,11 +73,11 @@ class GrievanceRouter:
         duplicate_sim: float = 0.0
         if self.duplicate_detector is not None:
             duplicate_of, duplicate_sim = self.duplicate_detector.find_duplicate(
-                emb[0], area=area, timestamp=created_at, exclude_id=ticket_id
+                hybrid_emb[0], area=area, timestamp=created_at, exclude_id=ticket_id
             )
             if add_to_index:
                 self.duplicate_detector.add(
-                    emb[0], complaint_id=ticket_id, area=area, timestamp=created_at
+                    hybrid_emb[0], complaint_id=ticket_id, area=area, timestamp=created_at
                 )
 
         sla_info = compute_sla_status(
