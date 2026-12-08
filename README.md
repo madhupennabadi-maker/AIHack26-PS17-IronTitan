@@ -1,8 +1,8 @@
 # Citizen Grievance Classification & Smart Routing (AIHack26 — PS-17)
 
-**Repository:** `AIHack26-PS17-[TEAM_NAME]`  
+**Repository:** `AIHack26-PS17-IronTitan`  
 **Problem Statement:** PS-17 — Citizen Grievance Classification & Smart Routing  
-**Team:** `[TEAM_NAME]` | **College:** `[COLLEGE_NAME]`  
+**Team:** `IronTitan` | **College:** `[COLLEGE_NAME]`  
 - **Team Lead:** `[NAME, ROLL NO]`  
 - **Members:** `[NAME, ROLL NO]`, `[NAME, ROLL NO]`, `[NAME, ROLL NO]`
 
@@ -69,8 +69,8 @@ Full details and confusion matrix are in [`docs/test_report.md`](file:///d:/AiHa
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/[ORG_OR_USER]/AIHack26-PS17-[TEAM_NAME].git
-cd AIHack26-PS17-[TEAM_NAME]
+git clone https://github.com/madhupennabadi-maker/AIHack26-PS17-IronTitan.git
+cd AIHack26-PS17-IronTitan
 
 # 2. Create and activate virtual environment (Windows PowerShell)
 python -m venv venv
