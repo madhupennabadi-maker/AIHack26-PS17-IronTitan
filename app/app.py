@@ -405,7 +405,7 @@ def main() -> None:
         agg["lon"] = agg["area"].map(lambda a: KURNOOL_AREA_COORDS.get(a, (15.8281, 78.0373))[1])
         agg["avg_urgency"] = agg["avg_urgency"].round(1)
 
-        fig_map = px.scatter_mapbox(
+        fig_map = px.scatter_map(
             agg,
             lat="lat",
             lon="lon",
@@ -416,7 +416,7 @@ def main() -> None:
             color_continuous_scale="YlOrRd",
             zoom=7.8,
             height=460,
-            mapbox_style="open-street-map",
+            map_style="open-street-map",
             title="Kurnool District Grievance Hotspots (Bubble Size = Volume, Color = Avg Urgency)",
         )
         st.plotly_chart(fig_map, use_container_width=True)
