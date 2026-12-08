@@ -39,10 +39,12 @@ def mask_pii_text(
         return ""
 
     masked = text
-    if known_name and len(known_name.strip()) > 2:
-        masked = re.sub(re.escape(known_name.strip()), "[NAME_MASKED]", masked, flags=re.IGNORECASE)
-    if known_phone and len(known_phone.strip()) >= 6:
-        masked = masked.replace(known_phone.strip(), "[PHONE_MASKED]")
+    if known_name is not None and len(str(known_name).strip()) > 2:
+        masked = re.sub(
+            re.escape(str(known_name).strip()), "[NAME_MASKED]", masked, flags=re.IGNORECASE
+        )
+    if known_phone is not None and len(str(known_phone).strip()) >= 6:
+        masked = masked.replace(str(known_phone).strip(), "[PHONE_MASKED]")
 
     masked = AADHAAR_RE.sub("[ID_MASKED]", masked)
     masked = EMAIL_RE.sub("[EMAIL_MASKED]", masked)
